@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrainPlay Kids</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Arial', sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px; 
+        }
+        .container { max-width: 1000px; margin: 0 auto; }
+        header { text-align: center; color: white; margin-bottom: 30px; }
+        header h1 { font-size: 2.5em; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        .section { 
+            margin: 20px auto; 
+            padding: 30px; 
+            border-radius: 15px; 
+            background: white; 
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+        }
+        button { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white; 
+            padding: 12px 25px; 
+            border: none; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            margin: 10px 5px;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+        button:hover { transform: translateY(-2px); }
+        .avatar-container { display: flex; justify-content: center; flex-wrap: wrap; gap: 20px; margin: 20px 0; }
+        .avatar { text-align: center; cursor: pointer; }
+        .avatar img { width: 100px; height: 100px; border-radius: 50%; border: 3px solid #ccc; }
+        .hidden { display: none; }
+        footer { text-align: center; color: white; margin-top: 40px; opacity: 0.8; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧠 BrainPlay Kids</h1>
+            <p>Монгол хэлэнд суралцах сонирхолтой платформ</p>
+        </header>
+
+        <div class="section">
+            <h2>👤 Аватар сонгох</h2>
+            <div class="avatar-container">
+                <div class="avatar" onclick="selectAvatar('Галт шувуу')">
+                    <img src="https://via.placeholder.com/100/FF6B6B/ffffff?text=🔥" alt="Галт шувуу">
+                    <p>Галт шувуу</p>
+                </div>
+                <div class="avatar" onclick="selectAvatar('Арслан')">
+                    <img src="https://via.placeholder.com/100/FFA500/ffffff?text=🦁" alt="Арслан">
+                    <p>Арслан</p>
+                </div>
+                <div class="avatar" onclick="selectAvatar('Загас')">
+                    <img src="https://via.placeholder.com/100/00BCD4/ffffff?text=🐠" alt="Загас">
+                    <p>Загас</p>
+                </div>
+            </div>
+            <p id="selectedAvatar">📍 Сонгосон аватар: Үгүй</p>
+        </div>
+
+        <div class="section">
+            <h2>📚 Хичээл ба Тоглоом</h2>
+            <button onclick="showSection('games')">🎮 Тоглоом</button>
+            <button onclick="showSection('lessons')">📖 Хичээл</button>
+            <button onclick="startQuiz()">❓ Квиз</button>
+
+            <div id="games" class="hidden" style="margin-top: 20px; padding: 15px; background: #f5f5f5; border-radius: 8px;">
+                <h3>🎮 Тоглоомууд удахгүй орох болно! 🚀</h3>
+            </div>
+            <div id="lessons" class="hidden" style="margin-top: 20px; padding: 15px; background: #f5f5f5; border-radius: 8px;">
+                <h3>📖 Хичээлүүд удахгүй орох болно! 🚀</h3>
+            </div>
+            <div id="quiz" class="hidden" style="margin-top: 20px; padding: 15px; background: #f5f5f5; border-radius: 8px;">
+                <h3>❓ Квиз</h3>
+                <p id="question"></p>
+                <button onclick="answerQuiz(true)">✅ Зөв</button>
+                <button onclick="answerQuiz(false)">❌ Буруу</button>
+                <p id="result"></p>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2026 BrainPlay Kids - Сургалтын Платформ</p>
+        </footer>
+    </div>
+
+    <script>
+        let selectedAvatar = null;
+        let currentQuestion = 0;
+        const questions = [
+            { text: '2 + 2 = 4 үү?', correct: true },
+            { text: 'Монголын нийслэл Улаанбаатар уу?', correct: true }
+        ];
+
+        function selectAvatar(name) {
+            selectedAvatar = name;
+            document.getElementById('selectedAvatar').innerText = '📍 Сонгосон аватар: ' + name;
+            alert('Та ' + name + '-г сонголоо!');
+        }
+
+        function showSection(id) {
+            document.querySelectorAll('[id="games"], [id="lessons"], [id="quiz"]').forEach(el => el.classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function startQuiz() {
+            if (!selectedAvatar) {
+                alert('⚠️ Эхлээд аватар сонгоно уу!');
+                return;
+            }
+            showSection('quiz');
+            currentQuestion = 0;
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            if (currentQuestion < questions.length) {
+                document.getElementById('question').innerText = questions[currentQuestion].text;
+                document.getElementById('result').innerText = '';
+            } else {
+                document.getElementById('question').innerText = '🎉 Квиз дуусчээ!';
+            }
+        }
+
+        function answerQuiz(isCorrect) {
+            const q = questions[currentQuestion];
+            if (isCorrect === q.correct) {
+                document.getElementById('result').innerText = '✅ Зөв!';
+            } else {
+                document.getElementById('result').innerText = '❌ Буруу!';
+            }
+            currentQuestion++;
+            setTimeout(loadQuestion, 1500);
+        }
+    </script>
+</body>
+</html>
